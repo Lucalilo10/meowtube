@@ -1800,10 +1800,16 @@ function bindDownload() {
         return;
       }
       const part = job.total > 1 ? `Item ${job.current}/${job.total} · ` : '';
-      $('#downloadBar').style.width = (job.percent || 0) + '%';
-      $('#downloadPct').textContent = job.status === 'downloading'
-        ? `${part}${Math.round(job.percent)}% — this can take a while for long videos`
-        : job.status;
+      const pct = job.percent || 0;
+      const working = job.status === 'starting' || job.status === 'downloading';
+      $('#downloadBar').style.width = pct + '%';
+      $('#downloadBar').classList.toggle('indeterminate', working && pct <= 0);
+      if (working) {
+        const stage = job.stage ? job.stage : (job.status === 'starting' ? 'Starting…' : 'This can take a while for long videos');
+        $('#downloadPct').textContent = pct > 0 ? `${part}${Math.round(pct)}% · ${job.stage || 'Downloading…'}` : `${part}${stage}`;
+      } else {
+        $('#downloadPct').textContent = job.status;
+      }
       if (job.status === 'done') {
         $('#downloadTitle').textContent = job.info?.title || 'Download complete';
         if (job.warning) toast(job.warning, 5000);
@@ -1842,6 +1848,7 @@ function bindDownload() {
   function resetDownload() {
     $('#downloadStatus').classList.add('hidden');
     $('#downloadBar').style.width = '0%';
+    $('#downloadBar').classList.remove('indeterminate');
     $('#downloadPct').textContent = '';
     form.classList.remove('hidden');
     form.reset();

@@ -362,7 +362,7 @@ app.post('/api/download/:id/finalize', async (req, res) => {
     channel: job.info?.channel || 'Downloaded',
     category: safeName(job.category || ''),
     tags: [],
-    source: 'youtube',
+    source: job.kind === 'spotify' ? 'spotify' : 'youtube',
     sourceUrl: job.url,
     fileName: job.fileName,
     size: fs.statSync(file).size,

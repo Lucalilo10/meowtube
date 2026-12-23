@@ -5,7 +5,7 @@ A self-hosted, offline-first video library that runs on your own PC. Browse, pla
 ## Features
 
 - **Local library** — upload or drag & drop video files; thumbnails, preview sprites and metadata are generated locally.
-- **Downloader** — YouTube videos, playlists and MP3 via `yt-dlp`; Spotify tracks / playlists / albums (MP3) via `spotdl` (see `lib/downloader.js`).
+- **Downloader** — YouTube videos (720p / best / MP3), playlists and Spotify tracks / playlists / albums (MP3) via `yt-dlp` + `spotdl`; live progress with per-step status, cancel, add-to-library (with optional category and extra copy to a folder) or save-to-folder-only (see `lib/downloader.js`).
 - **Player** — custom HTML5 player with resume-from-last-position, speed control, seek-bar preview, mini player and keyboard hotkeys.
 - **Organisation** — playlists, categories (drag & drop), series, channel pages, channel presets, bookmarks, subscriptions, comments, tags and search.
 - **History & stats** — watch history plus basic and advanced statistics pages.
@@ -22,7 +22,7 @@ server.js          Express server + REST API
 lib/
   storage.js       JSON file storage (data/)
   media.js         ffmpeg metadata / thumbnails / sprites
-  downloader.js    yt-dlp based downloads
+  downloader.js    YouTube (yt-dlp) + Spotify (spotdl) downloads
   presence.js      Discord Rich Presence (optional)
 public/            Single-page web UI (HTML/CSS/JS)
 data/              Runtime data: videos.json, history.json, settings.json, ... (not tracked)
@@ -33,8 +33,9 @@ library/           Your video files + generated thumbnails (not tracked)
 
 - [Node.js](https://nodejs.org/) 20 or newer (tested on 22/24)
 - [ffmpeg](https://ffmpeg.org/) on `PATH` (thumbnails, sprites, media probing)
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) on `PATH` (YouTube / playlist downloads)
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) on `PATH` (YouTube / playlist downloads) — keep it up to date (`winget upgrade yt-dlp` / `pip install -U yt-dlp`), older builds fail on YouTube
 - [spotdl](https://github.com/spotDL/spotify-downloader) on `PATH` (`pip install spotdl`) — only for Spotify links (MP3 output)
+- [Deno](https://deno.com/) — yt-dlp needs a JavaScript runtime for some YouTube videos. Easiest: run `spotdl --download-deno` once (puts `deno.exe` in `%USERPROFILE%\.spotdl`), or install Deno system-wide
 - [Discord desktop app](https://discord.com/download) — only for Rich Presence
 
 ## Run
@@ -54,9 +55,45 @@ node server.js
 
 `data/` and `library/` are created automatically on first run.
 
+## Downloading
+
+Open the download dialog (⬇ button — in the mobile layout it lives in the drawer), paste a link and pick the options:
+
+| Link | Tool | Output |
+| --- | --- | --- |
+| `youtube.com` / `youtu.be` video | `yt-dlp` | MP4 (720p or best) or MP3 |
+| `youtube.com/playlist` | `yt-dlp` | one MP4/MP3 per video |
+| `open.spotify.com` track / playlist / album | `spotdl` (finds the audio on YouTube) | MP3 with tags + cover |
+
+**Options**
+
+- *Add to Meowtube library* — the file goes to `library/` and gets a thumbnail, preview sprite and metadata. Uncheck it to save only to the folder below.
+- *Category* — optional category for the new library item.
+- *Save folder* — with library mode it is an optional extra copy; without library mode it is where the file is saved (defaults to your `Downloads` folder). Use **Browse…** (Windows) or type a full path.
+
+A download goes through *Starting → Reading link info → Downloading (with %) → Finishing → Done*. Spotify links spend a while in *Reading Spotify info…* and *finding on YouTube…* because `spotdl` resolves the track first. **✕** cancels the job and removes partial files. Clicking **Download** again after a failure starts a fresh job.
+
+The server looks for `yt-dlp`, `spotdl` and `ffmpeg`/`ffprobe` in `PATH` **and** in the usual install folders (WinGet links, `%APPDATA%\Python\Python*\Scripts`, `%LOCALAPPDATA%\Programs\Python\...`, Scoop, Chocolatey, `~/.spotdl`), so a shortcut/Electron launch that misses some user-PATH entries still works. You can force specific paths with the environment variables `MEOWTUBE_YTDLP`, `MEOWTUBE_SPOTDL` and `MEOWTUBE_JS_RUNTIME` (`deno` or `node`).
+
+### Download troubleshooting
+
+If a download fails, the dialog shows the error and the status endpoint (`GET /api/download/:id`) returns the same `error` plus a `stage`. The most common causes:
+
+1. **YouTube "bot check" / "needs a JavaScript runtime" / `YT-DLP download error`** — `yt-dlp` is outdated, or no JavaScript runtime is available.
+   ```powershell
+   winget upgrade yt-dlp          # or: python -m pip install -U --user yt-dlp yt-dlp-ejs
+   spotdl --download-deno         # installs deno.exe into %USERPROFILE%\.spotdl once
+   ```
+   Then restart Meowtube. (Deno is the runtime yt-dlp/spotdl use by default; the app passes `--js-runtimes deno` and falls back to `node` if Deno is missing.)
+2. **`yt-dlp was not found` / `spotdl not found`** — install them (`winget install yt-dlp`, `pip install spotdl`) or set `MEOWTUBE_YTDLP` / `MEOWTUBE_SPOTDL` to the full `.exe` path.
+3. **"ffmpeg is not installed"** — install ffmpeg and make sure it is on the machine `PATH`; merging audio+video and MP3 conversion need it.
+4. **Spotify link fails while the same song works on YouTube** — `spotdl` picks a YouTube match itself; a failed attempt is retried once automatically. If it still fails, try updating `spotdl` (`pip install -U spotdl`) and `yt-dlp`, then retry.
+
 ### Optional: Discord Rich Presence
 
-Presence uses the Discord application ID hard-coded in `lib/presence.js`. To use your own application, replace `CLIENT_ID` there (optionally upload a Rich Presence art asset named `logo`). It only works while the Discord **desktop** app is running, and needs *Settings → Activity Privacy → "Share your detected activities with others"* to be enabled. Diagnostics: `GET /api/presence/status` and `data/presence.log`.
+Presence uses the Discord application ID hard-coded in `lib/presence.js`. To use your own application, replace `CLIENT_ID` there (optionally upload a Rich Presence art asset named `logo`). It only works while the Discord **desktop** app is running, and needs *Settings → Activity Privacy → "Share your detected activities with others"* to be enabled.
+
+The connection is self-healing: the app detects a dead Discord pipe, reconnects and re-sends the activity within ~15 s while something is playing, rate-limits updates (one every 4 s, Discord allows 5 per 20 s) and clears the activity on pause/exit. If the activity is missing, check `GET /api/presence/status` (`state: "ready"`, `shownInDiscord`) or the log file `data/presence.log` — the most recent error (for example "could not reach Discord" when the desktop app is closed) is recorded there.
 
 ### Build a standalone executable (optional)
 
