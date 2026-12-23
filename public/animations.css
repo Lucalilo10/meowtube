@@ -1,0 +1,161 @@
+/* animations.css — load after styles.css and mobile.css */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --smooth: cubic-bezier(.2, .8, .2, 1); }
+
+@keyframes maUp    { from { opacity: 0; translate: 0 22px; } }
+@keyframes maCard  { from { opacity: 0; translate: 0 28px; scale: .92; } }
+@keyframes maLeft  { from { opacity: 0; translate: -18px 0; } }
+@keyframes maRight { from { opacity: 0; translate: 24px 0; } }
+@keyframes maPop   { from { opacity: 0; scale: .4; } }
+@keyframes maZoom  { from { opacity: 0; scale: .96; } }
+@keyframes maGrow  { from { transform: scaleX(0); } }
+@keyframes maShine { from { left: -80%; } to { left: 130%; } }
+@keyframes maBob   { 50% { translate: 0 -10px; rotate: 6deg; } }
+@keyframes maBeat  { 40% { scale: 1.25; } }
+
+/* ---------- cards ---------- */
+/* "backwards" (not "forwards") so the hover lift can work after the entrance */
+.video-card { opacity: 1; animation: maCard .5s var(--smooth) backwards; }
+.thumb-progress div { transform-origin: left; animation: maGrow .8s .3s var(--smooth) backwards; }
+.watched-badge { animation: maPop .4s .25s var(--spring) backwards; }
+.cat-chip { animation: maPop .35s var(--spring) backwards; }
+.cat-chip:nth-child(2) { animation-delay: .04s; }
+.cat-chip:nth-child(3) { animation-delay: .08s; }
+.cat-chip:nth-child(4) { animation-delay: .12s; }
+.cat-chip:nth-child(5) { animation-delay: .16s; }
+.cat-chip:nth-child(n+6) { animation-delay: .2s; }
+.page-title, .latest-h, .shelf h2 { animation: maLeft .4s var(--smooth) backwards; }
+.channel-banner { animation: maZoom .45s var(--smooth) backwards; }
+.channel-banner .av { animation: maPop .5s .15s var(--spring) backwards; }
+
+/* ---------- watch page ---------- */
+.watch-main .player-wrap { animation: maZoom .45s var(--smooth) backwards; }
+.watch-info > * { animation: maUp .45s var(--smooth) backwards; }
+.watch-info > :nth-child(2) { animation-delay: .06s; }
+.watch-info > :nth-child(3) { animation-delay: .12s; }
+.watch-info > :nth-child(4) { animation-delay: .18s; }
+.watch-info > :nth-child(n+5) { animation-delay: .24s; }
+.rec-item, .chapter-row, .bookmark-row { animation: maRight .4s var(--smooth) backwards; }
+.rec-item:nth-child(2) { animation-delay: .05s; }
+.rec-item:nth-child(3) { animation-delay: .1s; }
+.rec-item:nth-child(4) { animation-delay: .15s; }
+.rec-item:nth-child(5) { animation-delay: .2s; }
+.rec-item:nth-child(n+6) { animation-delay: .25s; }
+#playBtn svg, #muteBtn svg { animation: maPop .25s var(--spring); }
+.p-controls { transition: opacity .25s ease, translate .25s ease; }
+.p-controls.hide { translate: 0 14px; }
+
+/* ---------- history / stats ---------- */
+.history-item { animation: maLeft .4s var(--smooth) backwards; }
+.history-item:nth-child(2) { animation-delay: .05s; }
+.history-item:nth-child(3) { animation-delay: .1s; }
+.history-item:nth-child(4) { animation-delay: .15s; }
+.history-item:nth-child(n+5) { animation-delay: .2s; }
+.stat-card { animation: maPop .45s var(--spring) backwards; }
+.stat-card:nth-child(2) { animation-delay: .06s; }
+.stat-card:nth-child(3) { animation-delay: .12s; }
+.stat-card:nth-child(4) { animation-delay: .18s; }
+.stat-card:nth-child(n+5) { animation-delay: .24s; }
+.stat-panel { animation: maUp .45s var(--smooth) backwards; }
+.stat-track div { transform-origin: left; animation: maGrow .9s .2s var(--smooth) backwards; }
+
+/* ---------- menus, toast, empty state ---------- */
+.menu-drop.open { transform-origin: top right; animation: maPop .22s var(--spring); }
+.menu-drop.open button { animation: maRight .25s var(--smooth) backwards; }
+.menu-drop.open button:nth-child(2) { animation-delay: .03s; }
+.menu-drop.open button:nth-child(3) { animation-delay: .06s; }
+.menu-drop.open button:nth-child(n+4) { animation-delay: .09s; }
+#toast { transition: opacity .25s, transform .45s var(--spring); }
+.side-badge:not(.hidden) { animation: maBeat 1.6s ease-in-out infinite; }
+.empty::before { content: "🐱"; display: block; font-size: 52px; animation: maBob 2.2s ease-in-out infinite; }
+
+/* ---------- click ripple and particles (created by animations.js) ---------- */
+.ma-ripple, .ma-particle { position: fixed; z-index: 500; pointer-events: none; translate: -50% -50%; }
+.ma-ripple { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--red); }
+.ma-particle { font-size: 16px; color: var(--red); }
+
+/* ---------- PC only: hover effects ---------- */
+@media (hover: hover) {
+  body:not(.select-mode) .video-card:hover { transform: translateY(-6px); }
+  body:not(.select-mode) .video-card:hover .thumb-wrap {
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--red) 28%, transparent);
+  }
+  .thumb-wrap::after {
+    content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; z-index: 2;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,.22), transparent);
+    pointer-events: none;
+  }
+  .video-card:hover .thumb-wrap::after { animation: maShine .8s ease; }
+  .card-link .av { transition: rotate .35s var(--spring), scale .35s var(--spring); }
+  .video-card:hover .av { rotate: -10deg; scale: 1.12; }
+  #sidebar a .side-ico { transition: scale .3s var(--spring), rotate .3s var(--spring); }
+  #sidebar a:hover .side-ico { scale: 1.2; rotate: -8deg; }
+  #sidebar a { transition: background var(--speed), padding-left .25s var(--smooth); }
+  #sidebar:not(.collapsed) a:hover { padding-left: 28px; }
+  .chip, .sub-btn, .primary { transition: background .18s, filter .15s, translate .2s var(--spring), scale .1s; }
+  .chip:hover, .sub-btn:hover, .primary:hover { translate: 0 -2px; }
+}
+
+/* ---------- mobile: touch feedback and drawer ---------- */
+@media (hover: none) {
+  .video-card, .rec-item, .history-item, .chip, .cat-chip, .sub-btn, .side-action, .icon-btn {
+    transition: scale .2s var(--spring);
+  }
+  .video-card:active, .rec-item:active, .history-item:active { scale: .96; }
+  .chip:active, .cat-chip:active, .sub-btn:active, .side-action:active, .icon-btn:active { scale: .9; }
+}
+@media (max-width: 640px) {
+  body.drawer-open #sidebarLinks > a,
+  body.drawer-open .side-action { animation: maLeft .35s var(--smooth) backwards; }
+  body.drawer-open #sidebarLinks > a:nth-child(2), body.drawer-open .side-action:nth-child(2) { animation-delay: .04s; }
+  body.drawer-open #sidebarLinks > a:nth-child(3), body.drawer-open .side-action:nth-child(3) { animation-delay: .08s; }
+  body.drawer-open #sidebarLinks > a:nth-child(4), body.drawer-open .side-action:nth-child(4) { animation-delay: .12s; }
+  body.drawer-open #sidebarLinks > a:nth-child(n+5) { animation-delay: .16s; }
+  body.search-open #searchBox { animation: maRight .25s var(--smooth); }
+}
+
+/* ================= pack 2 ================= */
+@keyframes maShimmer { to { background-position: -200% 0; } }
+@keyframes maFlow    { to { background-position: 200% 0; } }
+@keyframes maWiggle  { 25% { rotate: -14deg; } 75% { rotate: 14deg; } }
+@keyframes maRing    { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 60%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
+
+/* shimmer while a thumbnail is loading */
+.thumb-wrap:has(.lazy-img:not(.loaded)), .rec-thumb:has(.lazy-img:not(.loaded)) {
+  background: linear-gradient(100deg, var(--bg-elev) 30%, var(--bg-hover) 50%, var(--bg-elev) 70%) 0 0 / 200% 100%;
+  animation: maShimmer 1.2s linear infinite;
+}
+
+/* logo, avatar, progress bars */
+#logoIcon img { animation: maWiggle .9s .4s ease; }
+#logo b { background: linear-gradient(90deg, var(--red), #ff8fa3, #3ea6ff, var(--red)) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: maFlow 4s linear infinite; }
+#avatar { animation: maRing 2.4s ease-in-out infinite; }
+.progress div, .thumb-progress div { background: linear-gradient(90deg, var(--red), #ff9db0, var(--red)) 0 0 / 200% 100%; }
+.progress div { animation: maFlow 1.2s linear infinite; }
+#maScrollBar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 301; pointer-events: none;
+  background: linear-gradient(90deg, var(--red), #ff9db0); transform-origin: left; transform: scaleX(0); }
+
+/* modals: content comes in one piece after another */
+.modal:not(.hidden) .modal-card > * { animation: maUp .4s var(--smooth) backwards; }
+.modal:not(.hidden) .modal-card > :nth-child(2) { animation-delay: .05s; }
+.modal:not(.hidden) .modal-card > :nth-child(3) { animation-delay: .1s; }
+.modal:not(.hidden) .modal-card > :nth-child(n+4) { animation-delay: .15s; }
+.icon-btn.close { transition: rotate .3s var(--spring), background .2s; }
+.icon-btn.close:hover { rotate: 90deg; }
+
+/* big play / pause icon, flying bits */
+.ma-flash { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 9; pointer-events: none;
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0,0,0,.55); color: #fff; font-size: 30px; }
+.ma-paw { position: fixed; z-index: 499; pointer-events: none; translate: -50% -50%; font-size: 15px; }
+
+@media (hover: hover) {
+  /* 3D tilt + spotlight that follows the mouse */
+  body:not(.select-mode) .video-card:hover {
+    transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .thumb-wrap::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+    transition: opacity .3s; background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.2), transparent 70%); }
+  .video-card:hover .thumb-wrap::before { opacity: 1; }
+  #topActions .icon-btn:hover svg { animation: maWiggle .5s ease; }
+}

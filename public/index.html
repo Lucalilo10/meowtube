@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Meowtube</title>
+<link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="mobile.css?v=1" />
+  <link rel="stylesheet" href="animations.css?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Lato:wght@400;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600&family=Raleway:wght@400;500;700&family=Caveat:wght@400;600&family=Comic+Neue:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2300c9d4'/%3E%3Cpath d='M4.5 13.5C4.5 8 7 5.5 12 5.5s7.5 2.5 7.5 8c0 3-1.8 5-4.5 5h-6c-2.7 0-4.5-2-4.5-5z' fill='%23eafdfd'/%3E%3Cpath d='M5 14a7.5 7.5 0 0 1 14 0c-1.2-2.5-3.5-4-7-4s-5.8 1.5-7 4z' fill='%2327d6df'/%3E%3Ccircle cx='9.6' cy='11.2' r='1.05' fill='%230b6f78'/%3E%3Ccircle cx='14.4' cy='11.2' r='1.05' fill='%230b6f78'/%3E%3Cpath d='M10.4 13.6c1.05.8 2.15.8 3.2 0' stroke='%230b6f78' stroke-width='.9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="loader"></div>
+  <header id="topbar">
+    <button id="menuBtn" class="icon-btn" title="Menu">
+      <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 6a1 1 0 0 1 0-2h16a1 1 0 1 1 0 2zm0 7a1 1 0 0 1 0-2h16a1 1 0 1 1 0 2zm0 7a1 1 0 0 1 0-2h16a1 1 0 1 1 0 2z"/></svg>
+    </button>
+    <a id="logo" href="#/" title="Meowtube home">
+      <span id="logoIcon"><img src="/api/media/mikuicon.jpe" alt="logo" /></span>
+      <span>Meow<b>tube</b></span>
+    </a>
+    <div id="searchBox">
+      <form id="searchForm" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Search your library" />
+        <button type="submit" title="Search">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        </button>
+      </form>
+    </div>
+    <div id="topActions">
+      <button id="randomBtn" class="icon-btn" title="Random video (r)">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z"/></svg>
+      </button>
+      <button id="selectBtn" class="icon-btn" title="Select multiple videos">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2 0v12h12V6zm3 6l2 2 4-4 1.2 1.2L11 16.4 7.8 13.2z"/></svg>
+      </button>
+      <button id="downloadBtn" class="icon-btn" title="Download from YouTube">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 16l-5-5h3V4h4v7h3zm-6 4h12v-2H6z"/></svg>
+      </button>
+      <button id="uploadBtn" class="icon-btn" title="Upload videos">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 13h-3v3H9v-3H6v-2h3V8h2v3h3zm-1-7l1.5 1.5L10.5 12H20a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6c0-1.1.9-2 2-2h4.5z"/></svg>
+      </button>
+      <button id="themeBtn" class="icon-btn" title="Toggle light / dark mode">
+        <svg viewBox="0 0 24 24" id="themeIconSun"><path fill="currentColor" d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79zM4 10.5H1v2h3zm9-9.95h-2V3.5h2zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79zM20 10.5v2h3v-2zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41z"/></svg>
+        <svg viewBox="0 0 24 24" id="themeIconMoon" class="hidden"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+      <div id="avatar" title="Settings"></div>
+    </div>
+  </header>
+
+  <div id="layout">
+    <nav id="sidebar">
+      <div id="sidebarLinks">
+        <a href="#/" data-page="home"><span class="side-ico">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span>Home</span></a>
+        <a href="#/subscriptions" data-page="subscriptions" id="subLink"><span class="side-ico">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 8H4V6h16zm-2-6H6v2h12zM22 10H2v12h20zM11 12.5v6l5-3z"/></svg></span><span>Subscriptions</span><span class="side-badge hidden" id="subBadge">0</span></a>
+        <a href="#/history" data-page="history"><span class="side-ico">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-13h2v6l4 2.4-1 1.6-5-3z"/></svg></span><span>History</span></a>
+        <a href="#/playlists" data-page="playlists"><span class="side-ico">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h9v2H4zm13 3v-4h-2v4h-4v2h4v4h2v-4h4v-2z"/></svg></span><span>Playlists</span></a>
+        <a href="#/bookmarks" data-page="bookmarks"><span class="side-ico">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg></span><span>Bookmarks</span></a>
+        <a href="#/stats" data-page="stats"><span class="side-ico">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 9h3v10H5zm5-6h3v16h-3zm5 9h3v7h-3z"/></svg></span><span>Stats</span></a>
+        <hr />
+      </div>
+      <div id="categoryLinks"></div>
+      <div id="playlistLinks"><div class="side-title">Playlists</div></div>
+    </nav>
+
+    <main id="content"></main>
+  </div>
+
+  <!-- selection toolbar -->
+  <div id="selToolbar" class="hidden">
+    <button id="selDone" class="chip">Cancel</button>
+    <span id="selCount" class="muted">0 selected</span>
+    <button id="selAll" class="chip">Select all</button>
+    <button id="selWatched" class="chip">Watched</button>
+    <button id="selUnwatched" class="chip">Unwatched</button>
+    <button id="selEdit" class="chip">Edit</button>
+    <button id="selDelete" class="chip danger">Delete</button>
+  </div>
+
+  <!-- Upload modal -->
+  <div id="uploadModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Upload videos</h3><button class="icon-btn close" data-close>✕</button></div>
+      <form id="uploadForm">
+        <label class="drop" id="dropZone">
+          <input type="file" id="uploadFile" accept="video/*" multiple hidden />
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 13h-3v3H9v-3H6v-2h3V8h2v3h3zm-1-7l1.5 1.5L10.5 12H20a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6c0-1.1.9-2 2-2h4.5z"/></svg>
+          <div>Click to choose one or more videos</div>
+          <div id="uploadFileName" class="muted"></div>
+        </label>
+        <div id="fileTitles" class="file-title-list"></div>
+        <select id="uploadPreset">
+          <option value="">— Choose a channel preset —</option>
+        </select>
+        <input name="channel" id="uploadChannel" placeholder="Channel name" />
+        <div class="cat-select-row">
+          <select id="uploadCategory"></select>
+          <div id="uploadNewCatRow" class="new-cat-row hidden">
+            <input id="uploadNewCatName" placeholder="New category name" />
+            <button type="button" class="primary small" data-addcat="upload">Add</button>
+          </div>
+        </div>
+        <input name="tags" id="uploadTags" placeholder="Tags (comma separated)" />
+        <textarea name="description" id="uploadDesc" placeholder="Description" rows="3"></textarea>
+        <button type="submit" id="uploadSubmit" class="primary">Upload</button>
+        <div id="uploadProgress" class="progress hidden"><div></div></div>
+      </form>
+    </div>
+  </div>
+
+    <!-- Download modal -->
+  <div id="downloadModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Download (YouTube / Spotify)</h3><button class="icon-btn close" data-close>✕</button></div>
+      <form id="downloadForm">
+        <input name="url" id="downloadUrl" type="url" placeholder="Paste a link" required />
+        <div class="quality-row">
+          <label><input type="radio" name="quality" value="720" checked /> 720p</label>
+          <label><input type="radio" name="quality" value="best" /> Best</label>
+          <label><input type="radio" name="quality" value="mp3" /> MP3</label>
+        </div>
+        <label class="dl-check"><input type="checkbox" id="dlAddLib" checked /> Add to Meowtube library</label>
+        <select id="dlCategory"></select>
+        <div class="dl-folder-row">
+          <input id="dlDest" placeholder="Save folder" />
+          <button type="button" class="chip" id="dlBrowse">Browse…</button>
+        </div>
+        <div id="dlHint" class="muted small"></div>
+        <button type="submit" class="primary">Download</button>
+      </form>
+      <div id="downloadStatus" class="hidden">
+        <div class="job-row"><span id="downloadTitle"></span><button id="downloadCancel" class="icon-btn" title="Close">✕</button></div>
+        <div class="progress"><div id="downloadBar"></div></div>
+        <div id="downloadPct" class="muted"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit video modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Edit video</h3><button class="icon-btn close" data-close>✕</button></div>
+      <form id="editForm">
+        <input name="title" id="editTitle" placeholder="Title" required />
+        <input name="channel" id="editChannel" placeholder="Channel name" />
+        <div class="cat-select-row">
+          <select id="editCategory"></select>
+          <div id="editNewCatRow" class="new-cat-row hidden">
+            <input id="editNewCatName" placeholder="New category name" />
+            <button type="button" class="primary small" data-addcat="edit">Add</button>
+          </div>
+        </div>
+        <input name="tags" id="editTags" placeholder="Tags (comma separated)" />
+        <textarea name="description" id="editDesc" placeholder="Description" rows="4"></textarea>
+        <div class="thumb-edit">
+          <div class="setting-label">Thumbnail</div>
+          <img id="editThumbPreview" class="thumb-preview hidden" alt="thumbnail" />
+          <div class="setting-actions">
+            <input type="file" id="thumbFile" accept="image/*" hidden />
+            <button type="button" class="chip" id="thumbUploadBtn">Upload</button>
+            <button type="button" class="chip" id="thumbResetBtn">Auto</button>
+          </div>
+        </div>
+        <button type="submit" class="primary">Save changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bulk edit modal -->
+  <div id="bulkModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Edit <span id="bulkCount">0</span> videos</h3><button class="icon-btn close" data-close>✕</button></div>
+      <form id="bulkForm">
+        <input id="bulkTitle" placeholder="New title (empty = keep)" />
+        <input id="bulkChannel" placeholder="New channel (empty = keep)" />
+        <select id="bulkCategory"></select>
+        <input id="bulkTags" placeholder="New tags (empty = keep)" />
+        <textarea id="bulkDesc" placeholder="New description (empty = keep)" rows="3"></textarea>
+        <button type="submit" class="primary">Apply to all</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Save to playlist modal -->
+  <div id="playlistModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Save to playlist</h3><button class="icon-btn close" data-close>✕</button></div>
+      <div id="playlistModalList"></div>
+      <div class="new-playlist-row">
+        <input id="newPlaylistInput" placeholder="New playlist name" />
+        <button id="createPlaylistBtn" class="primary small">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Settings</h3><button class="icon-btn close" data-close>✕</button></div>
+      <div class="setting-row">
+        <div class="setting-label">Theme</div>
+        <div class="seg" id="themeSeg">
+          <button data-theme="light">☀ Light</button>
+          <button data-theme="dark">🌙 Dark</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">Font</div>
+        <select id="fontSelect" class="font-select"></select>
+      </div>
+            <div class="setting-row">
+        <div class="setting-label">Card size<br /><span class="muted small">Video thumbnails size</span></div>
+        <div class="setting-actions">
+          <input type="range" id="gridSize" min="180" max="420" step="10" value="260" />
+          <button class="chip" id="gridReset">Reset</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">Accent color<br /><span class="muted small">Replaces the red</span></div>
+        <div class="setting-actions">
+          <input type="color" id="accentColor" value="#ff0033" />
+          <button class="chip" id="accentReset">Reset</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">Profile picture<br /><span class="muted small">Shown top-right</span></div>
+        <div class="setting-actions">
+          <input type="file" id="avatarFile" accept="image/*" hidden />
+          <button class="chip" id="avatarUploadBtn">Upload</button>
+          <button class="chip" id="avatarRemoveBtn">Remove</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">Logo / icon<br /><span class="muted small">Shown top-left</span></div>
+        <div class="setting-actions">
+          <input type="file" id="logoFile" accept="image/*" hidden />
+          <button class="chip" id="logoUploadBtn">Upload</button>
+          <button class="chip" id="logoRemoveBtn">Default</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">Background image<br /><span class="muted small">Shown behind the app</span></div>
+        <div class="setting-actions">
+          <input type="file" id="bgFile" accept="image/*" hidden />
+          <button class="chip" id="bgUploadBtn">Upload</button>
+          <button class="chip" id="bgRemoveBtn">Remove</button>
+        </div>
+      </div>
+      <div class="setting-section">
+        <div class="setting-label">Channel presets<br /><span class="muted small">Pick one when uploading</span></div>
+        <div id="presetList"></div>
+        <input id="presetName" placeholder="Channel name" />
+        <input id="presetTags" placeholder="Default tags (comma separated)" />
+        <textarea id="presetDesc" placeholder="Default description" rows="2"></textarea>
+        <button class="primary small" id="addPresetBtn">Add preset</button>
+      </div>
+            <div class="setting-row">
+        <div class="setting-label">Library checker<br /><span class="muted small">Check which videos are already in your library</span></div>
+        <div class="setting-actions">
+          <input type="file" id="checkFiles" accept="video/*" multiple hidden />
+          <input type="file" id="checkDir" webkitdirectory hidden />
+          <button class="chip" id="checkFilesBtn">Files</button>
+          <button class="chip" id="checkDirBtn">Folder</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">Keyboard shortcuts<br /><span class="muted small">Press ? anywhere</span></div>
+        <div class="setting-actions"><button class="chip" id="shortcutsBtn">View</button></div>
+      </div>
+      <div class="setting-section">
+        <div class="setting-label">Data<br /><span class="muted small">Backup your library metadata</span></div>
+        <div class="setting-actions">
+          <button class="chip" id="backupBtn">Export backup (.json)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard shortcuts modal -->
+  <div id="shortcutsModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Keyboard shortcuts</h3><button class="icon-btn close" data-close>✕</button></div>
+      <div id="shortcutsBody"></div>
+    </div>
+  </div>
+  <!-- Library check modal -->
+  <div id="checkModal" class="modal hidden">
+    <div class="modal-card" style="max-width:640px">
+      <div class="modal-head"><h3>Library check</h3><button class="icon-btn close" data-close>✕</button></div>
+      <div id="checkBody"></div>
+    </div>
+  </div>
+  <!-- toast -->
+  <div id="toast" class="hidden"></div>
+
+  <script src="app.js?v=13"></script>
+  <script src="mobile.js?v=1"></script>
+  <script src="animations.js?v=2"></script>
+</body>
+</html>

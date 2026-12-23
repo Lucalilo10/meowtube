@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeef4"/>
+      <stop offset="0.55" stop-color="#fff5e8"/>
+      <stop offset="1" stop-color="#ffe6ee"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa9d0"/>
+      <stop offset="1" stop-color="#f56fae"/>
+    </linearGradient>
+    <linearGradient id="blanket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc8dd"/>
+      <stop offset="1" stop-color="#ff9dc0"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff0b8" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#fff0b8" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fff0b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- soft sun -->
+  <circle cx="1330" cy="175" r="150" fill="url(#sun)"/>
+  <circle cx="1330" cy="175" r="70" fill="#fff3c4"/>
+
+  <!-- clouds -->
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="240" cy="150" rx="110" ry="36"/>
+    <ellipse cx="180" cy="140" rx="60" ry="30"/>
+    <ellipse cx="300" cy="142" rx="65" ry="32"/>
+    <ellipse cx="980" cy="210" rx="130" ry="42"/>
+    <ellipse cx="910" cy="198" rx="70" ry="34"/>
+    <ellipse cx="1060" cy="200" rx="78" ry="36"/>
+    <ellipse cx="480" cy="300" rx="90" ry="30" opacity="0.6"/>
+    <ellipse cx="1150" cy="320" rx="100" ry="34" opacity="0.6"/>
+  </g>
+
+  <!-- floor -->
+  <ellipse cx="800" cy="1010" rx="1020" ry="230" fill="#ffe4d8"/>
+
+  <!-- pillow -->
+  <rect x="585" y="588" width="430" height="172" rx="78" fill="#ffffff"/>
+  <path d="M650 620 q20 0 20 -4 M950 620 q20 0 20 -4" fill="none" stroke="#ffd9e6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M700 700 q20 0 20 -4 M860 700 q20 0 20 -4" fill="none" stroke="#ffd9e6" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- hair back -->
+  <ellipse cx="800" cy="540" rx="74" ry="60" fill="url(#hair)"/>
+  <!-- side locks -->
+  <path d="M730 542 C720 590 726 626 744 642 L766 642 C752 610 748 574 754 538 Z" fill="#f56fae"/>
+  <path d="M870 542 C880 590 874 626 856 642 L834 642 C848 610 852 574 846 538 Z" fill="#f56fae"/>
+  <!-- face -->
+  <circle cx="800" cy="592" r="62" fill="#ffe3d3"/>
+  <!-- bangs -->
+  <path d="M741 592 C748 542 775 524 800 524 C825 524 852 542 859 592 C850 578 842 588 832 580 C820 571 808 582 800 576 C792 582 780 571 768 580 C758 588 750 578 741 592 Z" fill="#ffa9d0"/>
+  <!-- ahoge -->
+  <path d="M800 524 Q806 502 797 497 Q806 500 810 490" fill="none" stroke="#f56fae" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- hair pin -->
+  <circle cx="746" cy="528" r="4.5" fill="#ffb347"/>
+
+  <!-- closed eyes -->
+  <path d="M766 592 Q775 585 784 592" fill="none" stroke="#4a2f66" stroke-width="3" stroke-linecap="round"/>
+  <path d="M816 592 Q825 585 834 592" fill="none" stroke="#4a2f66" stroke-width="3" stroke-linecap="round"/>
+  <!-- blush -->
+  <ellipse cx="758" cy="608" rx="4.5" ry="2.2" fill="#ffa9c0" opacity="0.95"/>
+  <ellipse cx="842" cy="608" rx="4.5" ry="2.2" fill="#ffa9c0" opacity="0.95"/>
+  <!-- mouth -->
+  <path d="M796 606 Q800 609 804 606" fill="none" stroke="#d2698f" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- blanket -->
+  <path d="M556 664 Q610 622 668 650 Q702 670 742 670 Q792 670 842 654 Q912 622 962 654 Q1012 682 1044 662 L1044 900 L556 900 Z" fill="url(#blanket)"/>
+  <path d="M584 700 Q640 668 696 686 Q760 704 820 688 Q900 666 1010 700" fill="none" stroke="#ffdcec" stroke-width="6" stroke-linecap="round" opacity="0.95"/>
+
+  <!-- hand peeking out -->
+  <ellipse cx="732" cy="658" rx="17" ry="12" fill="#ffe3d3"/>
+  <ellipse cx="721" cy="656" rx="6" ry="8" fill="#ffe3d3"/>
+
+  <!-- zzz -->
+  <g fill="none" stroke="#ffa3c4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M852 470 h20 l-20 16 h20" stroke-width="3.4"/>
+    <path d="M900 420 h27 l-27 20 h27" stroke-width="4.2" opacity="0.75"/>
+    <path d="M954 366 h34 l-34 26 h34" stroke-width="5" opacity="0.55"/>
+  </g>
+
+  <!-- floating hearts -->
+  <g fill="#ff9dc0">
+    <path d="M600 430 c-7 -12 -24 -4 -21 8 2 9 14 15 21 22 7 -7 19 -13 21 -22 3 -12 -14 -20 -21 -8z" opacity="0.9"/>
+    <path d="M980 520 c-6 -10 -20 -3 -17 7 2 7 11 12 17 18 6 -6 15 -11 17 -18 3 -10 -11 -17 -17 -7z" opacity="0.75"/>
+    <path d="M420 380 c-5 -8 -16 -3 -14 5 1 6 9 10 14 14 5 -4 12 -8 14 -14 2 -8 -9 -13 -14 -5z" opacity="0.7"/>
+  </g>
+</svg>

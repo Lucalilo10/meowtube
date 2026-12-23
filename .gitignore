@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Local media library (videos, thumbnails, sprites) - too big / personal
+library/
+
+# Personal app data (watch history, subscriptions, settings, local metadata)
+data/
+
+# Runtime logs
+*.log
+
+# Windows folder junk
+desktop.ini
+Thumbs.db
+.fold11_icon.ico

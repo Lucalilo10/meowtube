@@ -1,0 +1,31 @@
+{
+  "name": "meowtube-desktop",
+  "version": "1.0.0",
+  "description": "Meowtube desktop app - self-hosted video streaming, downloading, and watch management",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "set PORT=3000&& node --watch server.js",
+    "app": "electron .",
+    "build": "pkg . --output Meowtube.exe --targets node22-win-x64"
+  },
+  "bin": "server.js",
+  "pkg": {
+    "assets": [
+      "public/**/*"
+    ],
+    "scripts": [
+      "lib/**/*.js"
+    ]
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1",
+    "bonjour-service": "^1.4.4",
+    "express": "^4.21.2",
+    "multer": "^2.2.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.4.5",
+    "electron": "^45.3.2"
+  }
+}
