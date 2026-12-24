@@ -17,6 +17,8 @@ A self-hosted, offline-first video library that runs on your own PC. Browse, pla
 ## Project layout
 
 ```
+Setup.bat          One-click setup for Windows (runs setup.ps1)
+setup.ps1          Installs Node.js, npm packages, ffmpeg, yt-dlp, Python, spotdl, Deno
 main.js            Electron entry point
 server.js          Express server + REST API
 lib/
@@ -37,6 +39,22 @@ library/           Your video files + generated thumbnails (not tracked)
 - [spotdl](https://github.com/spotDL/spotify-downloader) on `PATH` (`pip install spotdl`) — only for Spotify links (MP3 output)
 - [Deno](https://deno.com/) — yt-dlp needs a JavaScript runtime for some YouTube videos. Easiest: run `spotdl --download-deno` once (puts `deno.exe` in `%USERPROFILE%\.spotdl`), or install Deno system-wide
 - [Discord desktop app](https://discord.com/download) — only for Rich Presence
+
+## Quick setup (Windows, one click)
+
+Double-click **`Setup.bat`** in the repo folder. It checks and installs everything the app needs:
+
+| Step | What it does |
+| --- | --- |
+| Node.js | installs Node.js LTS with winget if `node` is missing or older than 20 |
+| npm packages | runs `npm install` (express, multer, discord-rpc, electron, ...) |
+| ffmpeg | installs `yt-dlp.FFmpeg` if `ffmpeg` / `ffprobe` are missing |
+| yt-dlp | installs it, or updates it when the version is older than Nov 2026 |
+| Python | installs Python 3.12 when missing (needed by spotdl) |
+| spotdl | `pip install --user --upgrade spotdl yt-dlp yt-dlp-ejs` when spotdl is missing |
+| Deno | downloads `deno.exe` to `%USERPROFILE%\.spotdl` via `spotdl --download-deno` |
+
+It relies on `winget` (App Installer on Windows 10/11), so it is best run as your normal user; Windows may ask for a UAC prompt. The window stays open at the end and prints how to start Meowtube. Every step prints `[OK]` or a `[!!]` warning with what to do if something could not be installed — fix that and run `Setup.bat` again; it only installs what is still missing.
 
 ## Run
 
