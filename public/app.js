@@ -255,6 +255,9 @@ const IC = {
   mute: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm14.5-1.7-1.4 1.4 2.1 2.3-2.1 2.3 1.4 1.4 2.1-2.3 2.1 2.3 1.4-1.4-2.1-2.3 2.1-2.3-1.4-1.4-2.1 2.3z"/></svg>',
   fullscreen: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>',
   filter: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg>',
+  yt: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5 3z"/></svg>',
+  sp: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.5 14.3a.8.8 0 0 1-1.1.3c-3-1.8-6.7-2.2-11-1.2a.8.8 0 1 1-.4-1.5c4.7-1.1 8.9-.6 12.2 1.4.4.2.5.7.3 1zm1.2-2.7a1 1 0 0 1-1.3.3c-3.4-2.1-8.5-2.7-12.5-1.5a1 1 0 1 1-.6-1.9c4.6-1.4 10.2-.7 14 1.7.5.3.6.9.4 1.4zm.1-2.8C14 8.4 7.6 8.2 4.2 9.2a1.2 1.2 0 1 1-.7-2.3c3.9-1.2 11-1 15.3 1.6a1.2 1.2 0 1 1-1.2 2z"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>',
 };
 
 const thumbEl = (id) =>
@@ -374,11 +377,14 @@ function cardHTML(v, opts = {}) {
   const selCls = selected.has(v.id) ? ' selected' : '';
   const pct = opts.progress > 0 && opts.progress < 1 ? Math.round(opts.progress * 100) : null;
   const watched = watchedMap.has(v.id);
+  const srcBadge = v.source === 'youtube' ? `<span class="src-badge">${IC.yt} YouTube</span>`
+    : v.source === 'spotify' ? `<span class="src-badge">${IC.sp} Spotify</span>` : '';
   return `
   <div class="video-card${selCls}" data-id="${v.id}" style="animation-delay:${Math.min((opts.i || 0) * 40, 400)}ms">
     <a class="card-link" href="#/watch/${v.id}">
-      <div class="thumb-wrap">
+      <div class="thumb-wrap${srcBadge ? ' has-src' : ''}">
         ${thumbEl(v.id)}
+        ${srcBadge}
         <span class="dur">${fmtDuration(v.duration)}</span>
         <span class="select-check">${IC.check}</span>
         ${watched ? `<span class="watched-badge">${IC.check}<span>Watched</span></span>` : ''}
@@ -411,6 +417,38 @@ function gridHTML(videos) {
 }
 
 // ---------- home ----------
+function heroCardHTML(h) {
+  const v = h.video;
+  const dur = h.duration || v.duration || 1;
+  const pct = Math.min(100, Math.max(2, (h.position / dur) * 100));
+  return `<a class="hero-main" href="#/watch/${v.id}" style="--i:0">
+    <img class="hero-img" src="/api/thumb/${v.id}" alt="">
+    <div class="hero-shade"></div>
+    <span class="hero-badge"><span class="pulse"></span> Continue watching</span>
+    <span class="dur hero-dur">${fmtDuration(dur)}</span>
+    <div class="hero-info">
+      <h1>${esc(v.title)}</h1>
+      <div class="hero-meta"><span class="av">${esc((v.channel || '?')[0].toUpperCase())}</span> ${esc(v.channel || 'Unknown')} <em>·</em> ${fmtViews(v.views)} views <em>·</em> ${timeAgo(v.uploadedAt)}</div>
+      <div class="hero-progress"><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><span>${fmtDuration(h.position)} / ${fmtDuration(dur)}</span></div>
+      <div class="hero-actions"><span class="btn-resume">${IC.play} Resume</span></div>
+    </div>
+  </a>`;
+}
+
+function sideCardHTML(h, i) {
+  const v = h.video;
+  const dur = h.duration || v.duration || 1;
+  const pct = Math.min(100, Math.max(2, (h.position / dur) * 100));
+  return `<a class="side-card" href="#/watch/${v.id}" style="--i:${i + 1}">
+    <div class="sc-thumb"><img src="/api/thumb/${v.id}" loading="lazy" alt=""><span class="sc-dur">${fmtDuration(dur)}</span><div class="sc-progress"><i style="width:${pct.toFixed(1)}%"></i></div></div>
+    <div class="sc-info">
+      <div class="sc-title">${esc(v.title)}</div>
+      <div class="sc-meta">${esc(v.channel || 'Unknown')}</div>
+      <div class="sc-resume">${IC.play} Resume · ${fmtDuration(h.position)}</div>
+    </div>
+  </a>`;
+}
+
 async function renderHome() {
   const videos = sortVideos(await refreshVideos());
   const channels = await api('/channels');
@@ -421,44 +459,35 @@ async function renderHome() {
   const homeVideos = videos.filter(onFyp);
 
   await refreshCategories();
-  const chips = `<div class="cat-chips">${orderedCategories()
-    .filter(notLive)
-    .map((c) => `<a class="cat-chip" href="#/category/${encodeURIComponent(c)}">${esc(c)}</a>`)
-    .join('')}${sortSelectHTML()}</div>`;
-
-  const rows = [chips];
+  const rows = [];
   let i = 0;
 
-  // continue watching
+  // continue watching → hero (big card + up to 3 small ones)
   const history = await api('/history');
   const inProgress = history
     .filter((h) => h.video && !getHistoryHidden().has(h.videoId) && onFyp(h.video) && !h.completed && h.duration > 10 && h.position > 5 && h.position < h.duration - 5)
-    .slice(0, 8);
+    .slice(0, 4);
   if (inProgress.length) {
-    rows.push(`<div class="shelf"><h2>Continue watching</h2><div class="video-grid">${inProgress
-      .map((h) => cardHTML(h.video, { i: i++, progress: h.position / (h.duration || 1) }))
-      .join('')}</div></div>`);
+    rows.push(`<section class="hero">
+      ${heroCardHTML(inProgress[0])}
+      ${inProgress.length > 1 ? `<div class="hero-side">${inProgress.slice(1).map((h, k) => sideCardHTML(h, k)).join('')}</div>` : ''}
+    </section>`);
   }
+
+  // category pills
+  rows.push(`<div class="row-head"><h2>Browse category <span class="cnt">${homeVideos.length} in library</span></h2>${sortSelectHTML()}</div>`);
+  rows.push(`<div class="cat-chips">${orderedCategories()
+    .filter(notLive)
+    .map((c) => `<a class="cat-chip" href="#/category/${encodeURIComponent(c)}">${esc(c)}</a>`)
+    .join('')}</div>`);
 
   // Split videos into watched and unwatched
   const unwatchedVideos = homeVideos.filter((v) => !watchedMap.has(v.id));
   const watchedVideos = homeVideos.filter((v) => watchedMap.has(v.id));
 
-  // Show subscription channels with unwatched videos only (or all if no unwatched)
-  // for (const name of subs) {
-  //   const cv = homeVideos.filter((v) => v.channel === name).slice(0, 8);
-  //   if (cv.length) {
-  //     const unwatchedFromChannel = cv.filter((v) => !watchedMap.has(v.id));
-  //     // Only show subscription shelf if there are unwatched videos from this channel
-  //     if (unwatchedFromChannel.length > 0) {
-  //       rows.push(`<div class="shelf"><h2>From ${esc(name)}</h2><div class="video-grid">${unwatchedFromChannel.map((v) => cardHTML(v, { i: i++ })).join('')}</div></div>`);
-  //     }
-  //   }
-  // }
-
   // Latest unwatched videos
   if (unwatchedVideos.length) {
-    rows.push(`<h2 class="latest-h">Latest</h2>` + gridHTML(unwatchedVideos));
+    rows.push(`<h2 class="latest-h">Latest videos</h2>` + gridHTML(unwatchedVideos));
   }
 
   // Watched videos section at the end
@@ -1912,7 +1941,7 @@ function bindDownload() {
 let currentTheme = localStorage.getItem('meowlytube-theme') || 'dark';
 
 const FONTS = [
-  { name: 'Default', stack: "'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
+  { name: 'Default', stack: "'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
   { name: 'Roboto', stack: "'Roboto', sans-serif" },
   { name: 'Open Sans', stack: "'Open Sans', sans-serif" },
   { name: 'Montserrat', stack: "'Montserrat', sans-serif" },
@@ -2330,12 +2359,26 @@ function bindCategoryDrag() {
 }
 
 // ---------- unwatched counts in sidebar ----------
+function updateSideStorage() {
+  const el = $('#sideStorage');
+  if (!el) return;
+  const count = allVideos.length;
+  if (!count) { el.classList.add('hidden'); return; }
+  const total = allVideos.reduce((s, v) => s + (Number(v.size) || 0), 0);
+  const pct = Math.min(100, Math.max(3, (total / (400 * 1024 ** 3)) * 100)); // bar = share of a 400 GB drive
+  el.classList.remove('hidden');
+  el.innerHTML = `<div class="row"><b>${count} video${count === 1 ? '' : 's'}</b><span>library</span></div>
+    <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="row"><span>${Math.round(pct)}% of 400 GB</span><span>${fmtBytes(total)}</span></div>`;
+}
+
 async function updateSidebarCounts() {
   if (catDragging) return;
   try { if (!allVideos.length) await refreshVideos(); } catch {}
   if (catDragging) return;
   renderSidebarCategories();
   renderSidebarPlaylists();
+  updateSideStorage();
 }
 
 // ---------- random video ----------
@@ -2648,7 +2691,29 @@ const ACCENT_KEY = 'meowtube-accent';
 const DEFAULT_GRID = 260;
 const DEFAULT_ACCENT = '#ff0033';
 const applyGridSize = (px) => document.documentElement.style.setProperty('--card-min', px + 'px');
-const applyAccent = (c) => document.documentElement.style.setProperty('--red', c);
+function applyAccent(c) {
+  const root = document.documentElement;
+  root.style.setProperty('--red', c);
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(c || ''));
+  if (!m) return;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const mix = (v) => Math.min(255, v + 34);
+  root.style.setProperty('--accent-soft', `rgba(${r},${g},${b},.14)`);
+  root.style.setProperty('--red-2', `rgb(${mix(r)},${mix(g)},${mix(b)})`);
+}
+
+const NO_ANIM_KEY = 'meowtube-no-anim';
+function applyNoAnim(on) {
+  document.body.classList.toggle('no-anim', !!on);
+  $('#animToggle')?.classList.toggle('on', !!on);
+  localStorage.setItem(NO_ANIM_KEY, on ? '1' : '0');
+}
+
+function markAccentSwatch() {
+  const cur = (document.querySelector('#accentColor')?.value || '').toLowerCase();
+  $$('#accentSwatches .swatch').forEach((s) => s.classList.toggle('on', s.dataset.accent.toLowerCase() === cur));
+}
 
 function bindAppearanceExtras() {
   const grid = $('#gridSize');
@@ -2656,7 +2721,8 @@ function bindAppearanceExtras() {
   const gv = Number(localStorage.getItem(GRID_KEY)) || DEFAULT_GRID;
   const av = localStorage.getItem(ACCENT_KEY) || DEFAULT_ACCENT;
   grid.value = gv; acc.value = av;
-  applyGridSize(gv); applyAccent(av);
+  applyGridSize(gv); applyAccent(av); markAccentSwatch();
+  applyNoAnim(localStorage.getItem(NO_ANIM_KEY) === '1');
 
   grid.addEventListener('input', () => {
     applyGridSize(grid.value);
@@ -2665,15 +2731,43 @@ function bindAppearanceExtras() {
   acc.addEventListener('input', () => {
     applyAccent(acc.value);
     localStorage.setItem(ACCENT_KEY, acc.value);
+    markAccentSwatch();
   });
+  $$('#accentSwatches .swatch').forEach((s) => s.addEventListener('click', () => {
+    acc.value = s.dataset.accent;
+    applyAccent(acc.value);
+    localStorage.setItem(ACCENT_KEY, acc.value);
+    markAccentSwatch();
+  }));
   $('#gridReset').addEventListener('click', () => {
     grid.value = DEFAULT_GRID; applyGridSize(DEFAULT_GRID);
     localStorage.setItem(GRID_KEY, String(DEFAULT_GRID));
   });
-  $('#accentReset').addEventListener('click', () => {
+  const resetAccent = $('#accentReset');
+  if (resetAccent) resetAccent.addEventListener('click', () => {
     acc.value = DEFAULT_ACCENT; applyAccent(DEFAULT_ACCENT);
     localStorage.setItem(ACCENT_KEY, DEFAULT_ACCENT);
+    markAccentSwatch();
   });
+  $('#animToggle')?.addEventListener('click', () => applyNoAnim(!document.body.classList.contains('no-anim')));
+
+  // Discord Rich Presence on/off (stored on the server, data/settings.json → discordRpc)
+  const rpcBtn = $('#rpcToggle');
+  if (rpcBtn) {
+    api('/settings').then((s) => rpcBtn.classList.toggle('on', s.discordRpc !== false)).catch(() => {});
+    rpcBtn.addEventListener('click', async () => {
+      const on = !rpcBtn.classList.contains('on');
+      rpcBtn.classList.toggle('on', on);
+      try {
+        await api('/settings/pref', { method: 'POST', body: JSON.stringify({ key: 'discordRpc', value: on }) });
+        if (!on) await api('/presence', { method: 'POST', body: JSON.stringify({ id: null }) }).catch(() => {});
+        toast(on ? 'Discord Rich Presence enabled' : 'Discord Rich Presence disabled');
+      } catch (e) {
+        rpcBtn.classList.toggle('on', !on);
+        toast('Could not save: ' + e.message);
+      }
+    });
+  }
 }
 
 // ---------- theater mode ----------

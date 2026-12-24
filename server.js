@@ -19,7 +19,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.post('/api/presence', (req, res) => {
   const { id, position, paused } = req.body || {};
   const v = id && storage.getVideo(id);
-  if (!v) { presence.clear(); return res.json({ ok: true }); }
+  if (!v || storage.getSettings().discordRpc === false) { presence.clear(); return res.json({ ok: true }); }
   presence.setWatching({
     title: v.title, channel: v.channel,
     position, duration: v.duration, paused: !!paused,
@@ -483,6 +483,15 @@ app.get('/api/channels/:name/videos', (req, res) => {
 const MEDIA_NAME = /^[A-Za-z0-9._-]+$/;
 
 app.get('/api/settings', (req, res) => res.json(storage.getSettings()));
+
+// simple on/off preferences saved in data/settings.json
+const PREF_KEYS = ['discordRpc'];
+app.post('/api/settings/pref', (req, res) => {
+  const { key, value } = req.body || {};
+  if (!PREF_KEYS.includes(key)) return res.status(400).json({ error: 'Unknown preference' });
+  storage.setSetting(key, !!value);
+  res.json({ ok: true, [key]: !!value });
+});
 
 function saveImage(key, file, prefix) {
   if (!file.mimetype || !file.mimetype.startsWith('image/')) {

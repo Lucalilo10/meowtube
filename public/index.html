@@ -8,12 +8,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Meowtube</title>
-<link rel="stylesheet" href="styles.css?v=14" />
-  <link rel="stylesheet" href="mobile.css?v=1" />
-  <link rel="stylesheet" href="animations.css?v=2" />
+<link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="theme.css?v=3" />
+  <link rel="stylesheet" href="mobile.css?v=2" />
+  <link rel="stylesheet" href="animations.css?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Lato:wght@400;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600&family=Raleway:wght@400;500;700&family=Caveat:wght@400;600&family=Comic+Neue:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Lato:wght@400;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600&family=Raleway:wght@400;500;700&family=Caveat:wght@400;600&family=Comic+Neue:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2300c9d4'/%3E%3Cpath d='M4.5 13.5C4.5 8 7 5.5 12 5.5s7.5 2.5 7.5 8c0 3-1.8 5-4.5 5h-6c-2.7 0-4.5-2-4.5-5z' fill='%23eafdfd'/%3E%3Cpath d='M5 14a7.5 7.5 0 0 1 14 0c-1.2-2.5-3.5-4-7-4s-5.8 1.5-7 4z' fill='%2327d6df'/%3E%3Ccircle cx='9.6' cy='11.2' r='1.05' fill='%230b6f78'/%3E%3Ccircle cx='14.4' cy='11.2' r='1.05' fill='%230b6f78'/%3E%3Cpath d='M10.4 13.6c1.05.8 2.15.8 3.2 0' stroke='%230b6f78' stroke-width='.9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -61,6 +62,7 @@
   <div id="layout">
     <nav id="sidebar">
       <div id="sidebarLinks">
+        <div class="side-title">Browse</div>
         <a href="#/" data-page="home"><span class="side-ico">
           <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span>Home</span></a>
         <a href="#/subscriptions" data-page="subscriptions" id="subLink"><span class="side-ico">
@@ -77,6 +79,7 @@
       </div>
       <div id="categoryLinks"></div>
       <div id="playlistLinks"><div class="side-title">Playlists</div></div>
+      <div id="sideStorage" class="storage hidden"></div>
     </nav>
 
     <main id="content"></main>
@@ -213,81 +216,115 @@
   <div id="settingsModal" class="modal hidden">
     <div class="modal-card">
       <div class="modal-head"><h3>Settings</h3><button class="icon-btn close" data-close>✕</button></div>
-      <div class="setting-row">
-        <div class="setting-label">Theme</div>
-        <div class="seg" id="themeSeg">
-          <button data-theme="light">☀ Light</button>
-          <button data-theme="dark">🌙 Dark</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div class="setting-label">Font</div>
-        <select id="fontSelect" class="font-select"></select>
-      </div>
-            <div class="setting-row">
-        <div class="setting-label">Card size<br /><span class="muted small">Video thumbnails size</span></div>
-        <div class="setting-actions">
-          <input type="range" id="gridSize" min="180" max="420" step="10" value="260" />
-          <button class="chip" id="gridReset">Reset</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div class="setting-label">Accent color<br /><span class="muted small">Replaces the red</span></div>
-        <div class="setting-actions">
-          <input type="color" id="accentColor" value="#ff0033" />
-          <button class="chip" id="accentReset">Reset</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div class="setting-label">Profile picture<br /><span class="muted small">Shown top-right</span></div>
-        <div class="setting-actions">
-          <input type="file" id="avatarFile" accept="image/*" hidden />
-          <button class="chip" id="avatarUploadBtn">Upload</button>
-          <button class="chip" id="avatarRemoveBtn">Remove</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div class="setting-label">Logo / icon<br /><span class="muted small">Shown top-left</span></div>
-        <div class="setting-actions">
-          <input type="file" id="logoFile" accept="image/*" hidden />
-          <button class="chip" id="logoUploadBtn">Upload</button>
-          <button class="chip" id="logoRemoveBtn">Default</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div class="setting-label">Background image<br /><span class="muted small">Shown behind the app</span></div>
-        <div class="setting-actions">
-          <input type="file" id="bgFile" accept="image/*" hidden />
-          <button class="chip" id="bgUploadBtn">Upload</button>
-          <button class="chip" id="bgRemoveBtn">Remove</button>
-        </div>
-      </div>
-      <div class="setting-section">
-        <div class="setting-label">Channel presets<br /><span class="muted small">Pick one when uploading</span></div>
-        <div id="presetList"></div>
-        <input id="presetName" placeholder="Channel name" />
-        <input id="presetTags" placeholder="Default tags (comma separated)" />
-        <textarea id="presetDesc" placeholder="Default description" rows="2"></textarea>
-        <button class="primary small" id="addPresetBtn">Add preset</button>
-      </div>
-            <div class="setting-row">
-        <div class="setting-label">Library checker<br /><span class="muted small">Check which videos are already in your library</span></div>
-        <div class="setting-actions">
-          <input type="file" id="checkFiles" accept="video/*" multiple hidden />
-          <input type="file" id="checkDir" webkitdirectory hidden />
-          <button class="chip" id="checkFilesBtn">Files</button>
-          <button class="chip" id="checkDirBtn">Folder</button>
-        </div>
-      </div>
-      <div class="setting-row">
-        <div class="setting-label">Keyboard shortcuts<br /><span class="muted small">Press ? anywhere</span></div>
-        <div class="setting-actions"><button class="chip" id="shortcutsBtn">View</button></div>
-      </div>
-      <div class="setting-section">
-        <div class="setting-label">Data<br /><span class="muted small">Backup your library metadata</span></div>
-        <div class="setting-actions">
-          <button class="chip" id="backupBtn">Export backup (.json)</button>
-        </div>
+      <div class="set-grid">
+        <section class="set-card">
+          <h3><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg> Appearance</h3>
+          <div class="setting-row">
+            <div class="setting-label">Theme<span class="small">Light or dark</span></div>
+            <div class="setting-actions">
+              <div class="seg" id="themeSeg">
+                <button data-theme="light">☀ Light</button>
+                <button data-theme="dark">🌙 Dark</button>
+              </div>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Accent color<span class="small">Replaces the red everywhere</span></div>
+            <div class="setting-actions">
+              <div class="swatches" id="accentSwatches">
+                <button type="button" class="swatch" data-accent="#ff2d55" style="background:#ff2d55" title="Pink red"></button>
+                <button type="button" class="swatch" data-accent="#ff8a3d" style="background:#ff8a3d" title="Orange"></button>
+                <button type="button" class="swatch" data-accent="#2dd4bf" style="background:#2dd4bf" title="Teal"></button>
+                <button type="button" class="swatch" data-accent="#7c6cff" style="background:#7c6cff" title="Violet"></button>
+                <button type="button" class="swatch" data-accent="#3ea6ff" style="background:#3ea6ff" title="Blue"></button>
+              </div>
+              <input type="color" id="accentColor" value="#ff0033" title="Custom color" />
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Font<span class="small">Used across the app</span></div>
+            <div class="setting-actions"><select id="fontSelect" class="font-select"></select></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Card size<span class="small">Video thumbnails size</span></div>
+            <div class="setting-actions">
+              <input type="range" id="gridSize" min="180" max="420" step="10" value="260" />
+              <button type="button" class="chip" id="gridReset">Reset</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Disable animations<span class="small">Calmer UI, no motion</span></div>
+            <div class="setting-actions"><button type="button" class="toggle" id="animToggle" title="Toggle animations"></button></div>
+          </div>
+        </section>
+
+        <section class="set-card">
+          <h3><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg> Branding</h3>
+          <div class="setting-row">
+            <div class="setting-label">Profile picture<span class="small">Shown top-right</span></div>
+            <div class="setting-actions">
+              <input type="file" id="avatarFile" accept="image/*" hidden />
+              <button type="button" class="chip" id="avatarUploadBtn">Upload</button>
+              <button type="button" class="chip" id="avatarRemoveBtn">Remove</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Logo / icon<span class="small">Shown top-left</span></div>
+            <div class="setting-actions">
+              <input type="file" id="logoFile" accept="image/*" hidden />
+              <button type="button" class="chip" id="logoUploadBtn">Upload</button>
+              <button type="button" class="chip" id="logoRemoveBtn">Default</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Background image<span class="small">Shown behind the app</span></div>
+            <div class="setting-actions">
+              <input type="file" id="bgFile" accept="image/*" hidden />
+              <button type="button" class="chip" id="bgUploadBtn">Upload</button>
+              <button type="button" class="chip" id="bgRemoveBtn">Remove</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="set-card">
+          <h3><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 13H5v-2h14zm-2-6H7V5h10zm4 12H3v-2h18z"/></svg> Channel presets <span class="muted">— used when uploading</span></h3>
+          <div class="setting-section">
+            <div id="presetList"></div>
+            <input id="presetName" placeholder="Channel name" />
+            <input id="presetTags" placeholder="Default tags (comma separated)" />
+            <textarea id="presetDesc" placeholder="Default description" rows="2"></textarea>
+            <button type="button" class="primary small" id="addPresetBtn">Add preset</button>
+          </div>
+        </section>
+
+        <section class="set-card">
+          <h3><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.7 19l-9.1-9.1a5.5 5.5 0 0 0-7.8-7.1 5.5 5.5 0 0 0-.6 7.8l9.1 9.1a1 1 0 0 0 1.4 0l7-7a1 1 0 0 0 0-1.4zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg> Tools</h3>
+          <div class="setting-row">
+            <div class="setting-label">Discord Rich Presence <span class="new-badge">new</span><span class="small">Show what you are watching on Discord</span></div>
+            <div class="setting-actions"><button type="button" class="toggle" id="rpcToggle" title="Toggle Discord presence"></button></div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Library checker<span class="small">Check which videos are already in your library</span></div>
+            <div class="setting-actions">
+              <input type="file" id="checkFiles" accept="video/*" multiple hidden />
+              <input type="file" id="checkDir" webkitdirectory hidden />
+              <button type="button" class="chip" id="checkFilesBtn">Files</button>
+              <button type="button" class="chip" id="checkDirBtn">Folder</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-label">Keyboard shortcuts<span class="small">Press ? anywhere</span></div>
+            <div class="setting-actions"><button type="button" class="chip" id="shortcutsBtn">View</button></div>
+          </div>
+        </section>
+
+        <section class="set-card" style="grid-column:1/-1">
+          <h3><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7.6 3 4 6.6 4 11c0 3.9 2.6 7.2 6.2 8.5l.8-2.1C8.4 16.4 6 14 6 11a6 6 0 1 1 12 0c0 1.4-.6 2.6-1.4 3.4l1.4 1.4A6.9 6.9 0 0 0 20 11c0-4.4-3.6-8-8-8z"/></svg> Data</h3>
+          <div class="setting-row">
+            <div class="setting-label">Backup<span class="small">Export library metadata as .json — your data never leaves this PC, it lives in the data/ folder</span></div>
+            <div class="setting-actions"><button type="button" class="chip" id="backupBtn">Export backup (.json)</button></div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -319,8 +356,8 @@
   <!-- toast -->
   <div id="toast" class="hidden"></div>
 
-  <script src="app.js?v=14"></script>
-  <script src="mobile.js?v=2"></script>
-  <script src="animations.js?v=2"></script>
+  <script src="app.js?v=15"></script>
+  <script src="mobile.js?v=3"></script>
+  <script src="animations.js?v=3"></script>
 </body>
 </html>
