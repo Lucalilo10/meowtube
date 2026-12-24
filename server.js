@@ -273,6 +273,47 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
   }
 });
 
+// ---------- phone / LAN access ----------
+let activePort = Number(PORT) || 0;
+
+// LAN IPv4 addresses the phone can use to reach this server. Virtual adapters
+// (Hyper-V, WSL, Docker, VPNs, ...) are pushed to the end so Wi-Fi / Ethernet comes first.
+function lanAddresses() {
+  const virtual = /(virtual|vmware|vbox|virtualbox|hyper-?v|vethernet|wsl|docker|tailscale|zerotier|wireguard|bluetooth|loopback|warp|\btap\b|\btun\b|vpn)/i;
+  const seen = new Set();
+  const out = [];
+  try {
+    for (const [name, list] of Object.entries(os.networkInterfaces())) {
+      for (const n of list || []) {
+        const v4 = n.family === 'IPv4' || n.family === 4;
+        if (!v4 || n.internal || !n.address) continue;
+        if (/^169\.254\./.test(n.address)) continue; // link-local, not routable from the phone
+        if (seen.has(n.address)) continue;
+        seen.add(n.address);
+        out.push({ name, address: n.address, virtual: virtual.test(name) });
+      }
+    }
+  } catch {}
+  out.sort((a, b) => Number(a.virtual) - Number(b.virtual));
+  const port = activePort || Number(PORT) || 3000;
+  return out.map((a) => ({
+    name: a.name,
+    address: a.address,
+    url: `http://${a.address}:${port}/`,
+  }));
+}
+
+app.get('/api/lan', (req, res) => {
+  const addresses = lanAddresses();
+  const port = activePort || Number(PORT) || 3000;
+  res.json({
+    port,
+    addresses,
+    urls: addresses.map((a) => a.url),
+    mdns: `http://meowtube.local:${port}/`,
+  });
+});
+
 // ---------- downloads (yt-dlp) ----------
 app.get('/api/capabilities', async (req, res) => {
   res.json({ ytdlp: await dl.hasYtDlp(), ffmpeg: await media.hasFfmpeg() });
@@ -590,6 +631,7 @@ app.use((err, req, res, next) => {
 
 const server = app.listen(PORT, '0.0.0.0', () => {
   const addr = server.address().port;
+  activePort = addr;
   console.log(`Meowtube running at http://localhost:${addr}`);
 
   const { Bonjour } = require('bonjour-service');

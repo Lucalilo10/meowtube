@@ -979,3 +979,17 @@ body.resizing #sidebar { transition: none; }
 .dl-check { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; }
 .dl-folder-row { display: flex; gap: 8px; align-items: center; }
 .dl-folder-row input { flex: 1; min-width: 0; }
+
+/* ---------- open on phone (LAN link) ---------- */
+.lan-list { display: flex; flex-direction: column; gap: 10px; }
+.lan-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+}
+.lan-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lan-url {
+  font-family: 'Consolas', 'Roboto Mono', monospace; font-size: 14px; color: var(--text);
+  overflow-wrap: anywhere; user-select: all;
+}
+.lan-copy { flex-shrink: 0; }
+.lan-list code { user-select: all; }

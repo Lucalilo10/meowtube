@@ -38,7 +38,7 @@ body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
   #logo { font-size: 17px; margin-right: auto; }
   #logoIcon img { width: 28px; height: 28px; }
   #topActions { gap: 0; }
-  #randomBtn, #selectBtn, #downloadBtn, #themeBtn { display: none; } /* moved into the drawer */
+  #randomBtn, #selectBtn, #downloadBtn, #themeBtn, #lanBtn { display: none; } /* moved into the drawer */
   #mSearchBtn { display: inline-flex; }
   #avatar { margin: 0 2px 0 4px; }
 

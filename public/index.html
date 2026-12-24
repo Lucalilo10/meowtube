@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Meowtube</title>
-<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="styles.css?v=14" />
   <link rel="stylesheet" href="mobile.css?v=1" />
   <link rel="stylesheet" href="animations.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,6 +46,9 @@
       </button>
       <button id="uploadBtn" class="icon-btn" title="Upload videos">
         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 13h-3v3H9v-3H6v-2h3V8h2v3h3zm-1-7l1.5 1.5L10.5 12H20a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6c0-1.1.9-2 2-2h4.5z"/></svg>
+      </button>
+      <button id="lanBtn" class="icon-btn" title="Open on your phone (link)">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14z"/></svg>
       </button>
       <button id="themeBtn" class="icon-btn" title="Toggle light / dark mode">
         <svg viewBox="0 0 24 24" id="themeIconSun"><path fill="currentColor" d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79zM4 10.5H1v2h3zm9-9.95h-2V3.5h2zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79zM20 10.5v2h3v-2zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41z"/></svg>
@@ -289,6 +292,16 @@
     </div>
   </div>
 
+  <!-- Open on phone modal -->
+  <div id="phoneModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Open on your phone</h3><button class="icon-btn close" data-close>✕</button></div>
+      <p class="muted small">Connect your phone to the same Wi-Fi network as this PC, then open one of these addresses in the phone's browser:</p>
+      <div id="phoneLinks" class="lan-list"></div>
+      <p class="muted small">If the phone can't connect, allow Node.js / Meowtube in Windows Firewall (Private networks), and make sure your router doesn't block device-to-device traffic.</p>
+    </div>
+  </div>
+
   <!-- Keyboard shortcuts modal -->
   <div id="shortcutsModal" class="modal hidden">
     <div class="modal-card">
@@ -306,8 +319,8 @@
   <!-- toast -->
   <div id="toast" class="hidden"></div>
 
-  <script src="app.js?v=13"></script>
-  <script src="mobile.js?v=1"></script>
+  <script src="app.js?v=14"></script>
+  <script src="mobile.js?v=2"></script>
   <script src="animations.js?v=2"></script>
 </body>
 </html>

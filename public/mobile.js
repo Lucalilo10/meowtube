@@ -27,7 +27,8 @@
     const box = document.createElement('div');
     box.id = 'mobileExtras';
     [['randomBtn', 'Random video'], ['selectBtn', 'Select videos'],
-     ['downloadBtn', 'Download from YouTube'], ['themeBtn', 'Light / dark mode']].forEach(([id, label]) => {
+     ['downloadBtn', 'Download from YouTube'], ['lanBtn', 'Open on your phone'],
+     ['themeBtn', 'Light / dark mode']].forEach(([id, label]) => {
       const src = document.getElementById(id);
       const svg = src && src.querySelector('svg');
       if (!svg) return;

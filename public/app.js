@@ -1508,6 +1508,51 @@ function bindPlaylistModal() {
 }
 
 // ---------- modals ----------
+// ---------- "open on your phone": shows the LAN address the phone can use ----------
+function copyText(text) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallback());
+  }
+  return Promise.resolve(fallback());
+}
+
+async function openPhoneModal() {
+  const box = $('#phoneLinks');
+  box.innerHTML = '<div class="muted small">Looking up your network address…</div>';
+  openModal('phoneModal');
+  try {
+    const data = await api('/lan');
+    const list = data.addresses || [];
+    if (!list.length) {
+      box.innerHTML = '<div class="muted small">No Wi-Fi or Ethernet connection found. Connect this PC to the same network as your phone and try again.</div>';
+      return;
+    }
+    box.innerHTML = list.map((a) => `
+      <div class="lan-row">
+        <div class="lan-info">
+          <code class="lan-url">${esc(a.url)}</code>
+          <span class="muted small">${esc(a.name)}</span>
+        </div>
+        <button type="button" class="chip lan-copy" data-copy="${esc(a.url)}">Copy</button>
+      </div>`).join('') +
+      (data.mdns ? `<div class="muted small">Also try (on networks where mDNS works): <code>${esc(data.mdns)}</code></div>` : '');
+  } catch (e) {
+    box.innerHTML = `<div class="muted small">${esc(e.message)}</div>`;
+  }
+}
+
 function bindModals() {
   $('#uploadBtn').addEventListener('click', async () => {
     await refreshCategories();
@@ -1515,6 +1560,12 @@ function bindModals() {
     openModal('uploadModal');
   });
   $('#downloadBtn').addEventListener('click', () => openModal('downloadModal'));
+  $('#lanBtn').addEventListener('click', openPhoneModal);
+  $('#phoneLinks').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    copyText(b.dataset.copy).then((ok) => toast(ok ? 'Link copied' : 'Copy failed - select the link and copy it manually'));
+  });
   $('#avatar').addEventListener('click', async () => {
     await refreshPresets();
     renderPresets();

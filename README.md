@@ -10,7 +10,7 @@ A self-hosted, offline-first video library that runs on your own PC. Browse, pla
 - **Organisation** — playlists, categories (drag & drop), series, channel pages, channel presets, bookmarks, subscriptions, comments, tags and search.
 - **History & stats** — watch history plus basic and advanced statistics pages.
 - **Customisation** — themes, fonts, backgrounds, avatar/logo, accent colours, UI density and more.
-- **LAN access** — the server listens on `0.0.0.0` and advertises itself via Bonjour/mDNS (`meowtube.local`), so phones on the same network can use the mobile layout.
+- **LAN access / phone button** — the server listens on `0.0.0.0` and advertises itself via Bonjour/mDNS (`meowtube.local`), so phones on the same network can use the mobile layout. The **phone button** in the top bar (also in the mobile drawer) shows the exact links to open on your phone, one per network adapter with Wi-Fi/Ethernet first, plus a **Copy** button for each (and the mDNS URL).
 - **Discord Rich Presence** — shows the video you are watching as your Discord activity (optional; needs the Discord desktop app).
 - **Desktop app** — Electron shell (`main.js`) that starts the local server and opens a window.
 
@@ -72,6 +72,14 @@ node server.js
 ```
 
 `data/` and `library/` are created automatically on first run.
+
+### Open Meowtube on your phone
+
+1. Connect the phone to the **same Wi-Fi** as the PC running Meowtube.
+2. Click the **phone icon** in the top bar (on a phone-width screen it is in the ☰ drawer) → the "Open on your phone" dialog lists every LAN address, for example `http://192.168.1.7:3000/` (`Wi-Fi`) with a **Copy** button.
+3. Open that link in the phone's browser. The UI switches to the mobile layout automatically.
+
+The first time, Windows may ask to allow **Node.js / Electron** through the firewall — allow it on **Private networks**. If the phone still cannot connect, check that the router does not block device-to-device traffic and that the PC's network profile is Private. The list comes from `GET /api/lan` (`{ port, addresses: [{ name, address, url }], urls, mdns }`); virtual adapters (VPN, Tailscale, Hyper-V, WSL, Docker, ...) are listed after the real Wi-Fi/Ethernet ones. You can also bookmark `http://meowtube.local:<port>/` on networks where mDNS works.
 
 ## Downloading
 
