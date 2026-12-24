@@ -563,13 +563,13 @@ async function renderWatch(id, startAt) {
               <button class="like-btn" data-like="dislike" title="Dislike">${ICDislike(video.dislikes)}</button>
             </div>
             <span class="act-sep"></span>
-            <button class="act-btn primary-act" id="saveBtn" title="Save to playlist">${IC.save}<span>Save</span></button>
-            <button class="act-btn" id="editVideoBtn" title="Edit title, channel, category…">${IC.edit}<span>Edit</span></button>
-            <button class="act-btn" id="bookmarkBtn" title="Bookmark this moment (b)">${IC.flag}<span>Bookmark</span></button>
-            <button class="act-btn" id="markWatchedBtn" title="Mark this video as 100% watched">${IC.check}<span>Watched</span></button>
-            ${IS_PC ? `<button class="act-btn icon-only" id="revealBtn" title="Show in folder">${IC.category}</button>` : ''}
+            <button class="act-btn primary-act" id="saveBtn" title="Save to playlist">${IC2.save}<span>Save</span></button>
+            <button class="act-btn" id="editVideoBtn" title="Edit title, channel, category…">${IC2.edit}<span>Edit</span></button>
+            <button class="act-btn" id="bookmarkBtn" title="Bookmark this moment (b)">${IC2.bookmark}<span>Bookmark</span></button>
+            <button class="act-btn" id="markWatchedBtn" title="Mark this video as 100% watched">${IC2.watched}<span>Watched</span></button>
+            ${IS_PC ? `<button class="act-btn icon-only" id="revealBtn" title="Show in folder">${IC2.folder}</button>` : ''}
             <span class="act-spacer"></span>
-            <button class="act-btn icon-only danger" id="deleteBtn" title="Delete video">${IC.trash}</button>
+            <button class="act-btn icon-only danger" id="deleteBtn" title="Delete video">${IC2.trash}</button>
           </div>
         </div>
         <div class="channel-row">
@@ -658,11 +658,24 @@ async function renderWatch(id, startAt) {
   api('/videos/' + id + '/views', { method: 'POST' }).catch(() => {});
 }
 
+// clean outline icon set used on the watch action dock (and like buttons)
+const SI = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const IC2 = {
+  like: SI('<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>'),
+  dislike: SI('<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 4.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>'),
+  save: SI('<path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M12 7v6"/><path d="M9 10h6"/>'),
+  edit: SI('<path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>'),
+  bookmark: SI('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),
+  watched: SI('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+  folder: SI('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'),
+  trash: SI('<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>'),
+};
+
 function ICLike(n) {
-  return `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h4V9H1zM23 10c0-1.1-.9-2-2-2h-6.3l.9-4.5c.1-.5-.1-1.1-.5-1.4-.4-.5-1-.7-1.5-.5L6 7.2V21h12l4-9z"/></svg><span>${fmtViews(n)}</span>`;
+  return `${IC2.like}<span>${fmtViews(n)}</span>`;
 }
 function ICDislike(n) {
-  return `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 3H19V15h4zM17 21L6 21v-13l1-1c1-1 2-1 3-1h2c4 0 5 2 6 7v1c0 1-.5 2-1.5 2H13l1 4c.2 1.3 0 2-1 2.5z"/></svg><span>${fmtViews(n)}</span>`;
+  return `${IC2.dislike}<span>${fmtViews(n)}</span>`;
 }
 
 function updateSubBtn(ch) {
