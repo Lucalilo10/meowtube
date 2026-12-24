@@ -26,6 +26,7 @@ lib/
   storage.js       JSON file storage (data/)
   media.js         ffmpeg metadata / thumbnails / sprites
   downloader.js    YouTube (yt-dlp) + Spotify (spotdl) downloads
+  spotify_meta.py  Fast Spotify track-list reader used by the downloader (via spotdl)
   presence.js      Discord Rich Presence (optional)
 public/            Single-page web UI (HTML/CSS/JS)
   index.html       App shell: top bar, sidebar, modals (incl. Settings + phone link)
