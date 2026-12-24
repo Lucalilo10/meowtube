@@ -664,3 +664,56 @@ kbd { background: var(--bg-elev); border-color: var(--border); }
   .row-head h2, .shelf h2, .latest-h { font-size: 16px; }
   .page-title { font-size: 19px; }
 }
+
+/* ---------- watch action dock (v2) ---------- */
+.watch-meta-row { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 12px; }
+.watch-actions {
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px; width: fit-content; max-width: 100%;
+  box-shadow: 0 14px 30px -24px rgba(0,0,0,.9);
+}
+.watch-actions .like-group {
+  height: 36px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border);
+}
+.watch-actions .like-btn { padding: 0 12px; gap: 6px; color: var(--text-2); font-size: 12.5px; font-weight: 700; }
+.watch-actions .like-btn span { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 12px; }
+.watch-actions .like-btn:hover { background: var(--bg-hover); color: var(--text); }
+.watch-actions .like-btn[data-like="like"]:hover { color: var(--teal); }
+.watch-actions .like-btn[data-like="like"]:hover span { color: var(--teal); }
+.watch-actions .like-btn[data-like="dislike"]:hover { color: #ff8a8a; }
+.act-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+.act-spacer { flex: 1 1 12px; min-width: 0; }
+.act-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 13px;
+  border-radius: 999px; background: transparent; border: 1px solid transparent; color: var(--text-2);
+  font-size: 12.5px; font-weight: 650; white-space: nowrap; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s, transform .1s, filter .15s;
+}
+.act-btn svg { width: 17px; height: 17px; pointer-events: none; flex-shrink: 0; }
+.act-btn:hover { background: var(--bg-hover); color: var(--text); }
+.act-btn:active { transform: scale(.95); }
+.act-btn.primary-act { background: var(--pill-bg); color: var(--pill-fg); }
+.act-btn.primary-act:hover { background: var(--pill-bg); color: var(--pill-fg); filter: brightness(.92); }
+.act-btn.icon-only { width: 36px; padding: 0; }
+.act-btn.danger { color: var(--muted); }
+.act-btn.danger:hover { background: var(--accent-soft); color: #ff7a8a; }
+.act-btn.on { background: rgba(45,212,191,.14); color: var(--teal); border-color: rgba(45,212,191,.28); }
+.act-btn.on:hover { background: rgba(45,212,191,.2); color: var(--teal); }
+body.light .act-btn.on { color: #0f8f82; }
+@media (max-width: 640px) {
+  .watch-actions { border-radius: 20px; padding: 6px; width: 100%; }
+  .act-btn { padding: 0 11px; }
+  .act-sep { display: none; }
+  .act-spacer { display: none; }
+  .watch-actions .like-group { flex: 1 1 auto; justify-content: center; }
+  .act-btn.icon-only { margin-left: auto; }
+}
+.watch-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 5px 6px; }
+.watch-actions::-webkit-scrollbar { display: none; }
+.watch-actions .act-btn { padding: 0 11px; }
+.watch-actions .like-btn { padding: 0 10px; }
+.act-spacer { flex: 1 1 0; min-width: 0; }
+@media (max-width: 640px) {
+  .watch-actions { flex-wrap: wrap; overflow-x: visible; }
+}

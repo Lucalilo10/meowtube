@@ -557,17 +557,19 @@ async function renderWatch(id, startAt) {
         <h1>${esc(video.title)}</h1>
         <div class="watch-meta-row">
           <div class="stat-line muted">${fmtViews(video.views)} views · ${timeAgo(video.uploadedAt)}${video.source === 'youtube' ? ` · downloaded from YouTube` : ''}</div>
-          <div class="watch-actions">
+          <div class="watch-actions" role="toolbar" aria-label="Video actions">
             <div class="like-group">
               <button class="like-btn" data-like="like" title="Like">${ICLike(video.likes)}</button>
               <button class="like-btn" data-like="dislike" title="Dislike">${ICDislike(video.dislikes)}</button>
             </div>
-            <button class="chip" id="saveBtn">${IC.save} Save</button>
-            <button class="chip" id="editVideoBtn">${IC.edit} Edit</button>
-            <button class="chip" id="markWatchedBtn" title="Mark this video as 100% watched">${IC.check} Watched</button>
-            <button class="chip" id="bookmarkBtn" title="Bookmark this moment (b)">${IC.flag} Bookmark</button>
-            <button class="chip" id="deleteBtn">${IC.trash} Delete</button>
-            ${IS_PC ? `<button class="chip" id="revealBtn">${IC.category} Show in folder</button>` : ''}
+            <span class="act-sep"></span>
+            <button class="act-btn primary-act" id="saveBtn" title="Save to playlist">${IC.save}<span>Save</span></button>
+            <button class="act-btn" id="editVideoBtn" title="Edit title, channel, category…">${IC.edit}<span>Edit</span></button>
+            <button class="act-btn" id="bookmarkBtn" title="Bookmark this moment (b)">${IC.flag}<span>Bookmark</span></button>
+            <button class="act-btn" id="markWatchedBtn" title="Mark this video as 100% watched">${IC.check}<span>Watched</span></button>
+            ${IS_PC ? `<button class="act-btn icon-only" id="revealBtn" title="Show in folder">${IC.category}</button>` : ''}
+            <span class="act-spacer"></span>
+            <button class="act-btn icon-only danger" id="deleteBtn" title="Delete video">${IC.trash}</button>
           </div>
         </div>
         <div class="channel-row">
@@ -637,8 +639,11 @@ async function renderWatch(id, startAt) {
   $('#editVideoBtn').addEventListener('click', () => openEditModal(video));
   $('#deleteBtn').addEventListener('click', () => deleteVideo(video));
     $('#revealBtn')?.addEventListener('click', () => revealVideo(video.id));
-  $('#markWatchedBtn').addEventListener('click', async () => {
+  const watchedBtn = $('#markWatchedBtn');
+  if (historyEntry && historyEntry.completed) watchedBtn.classList.add('on');
+  watchedBtn.addEventListener('click', async () => {
     await api('/videos/' + video.id + '/markwatched', { method: 'POST' });
+    watchedBtn.classList.add('on');
     toast('Marked as 100% watched');
   });
 
