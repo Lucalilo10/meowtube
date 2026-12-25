@@ -155,6 +155,11 @@ You can switch presence off completely in **Settings → Tools → Discord Rich 
 npm run build      # requires the @yao-pkg/pkg dev dependency
 ```
 
+## Related projects
+
+- [**MeowLify**](https://github.com/Lucalilo10/MeowLify) — a Spotify-inspired local music player for your PC, the music sibling of Meowtube.
+  **MeowLify was made with vibe coding, not by a human** writing the code by hand: it was built by prompting an AI coding assistant in natural language and iterating on the result.
+
 ## Notes
 
 - `data/` and `library/` are git-ignored on purpose: they hold your personal watch history/settings and your media files.
