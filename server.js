@@ -72,13 +72,14 @@ app.delete('/api/videos/:id', (req, res) => {
   const v = storage.deleteVideo(req.params.id);
   if (!v) return res.status(404).json({ error: 'Not found' });
   const base = path.join(storage.LIBRARY_DIR, v.fileName);
+  const dir = path.dirname(base);
   try { fs.unlinkSync(base + '.thumb.jpg'); } catch {}
   try { fs.unlinkSync(base + '.sprite.jpg'); } catch {}
   try {
-    const prefix = base + '.custom';
-    for (const f of fs.readdirSync(storage.LIBRARY_DIR)) {
-      if (f.startsWith(path.basename(prefix))) {
-        try { fs.unlinkSync(path.join(storage.LIBRARY_DIR, f)); } catch {}
+    const baseName = path.basename(base);
+    for (const f of fs.readdirSync(dir)) {
+      if (f.startsWith(baseName + '.custom')) {
+        try { fs.unlinkSync(path.join(dir, f)); } catch {}
       }
     }
   } catch {}
@@ -238,19 +239,24 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
     const ext = path.extname(req.file.filename);
     const base = crypto.randomBytes(8).toString('hex');
     const finalName = `${base}${ext}`;
-    const finalPath = path.join(storage.LIBRARY_DIR, finalName);
+    const category = safeName(req.body.category) || '';
+    const targetDir = storage.ensureCategoryDir(category);
+    const finalPath = path.join(targetDir, finalName);
     fs.copyFileSync(req.file.path, finalPath);
     fs.unlinkSync(req.file.path);
 
     const info = await media.probe(finalPath);
-    const thumbName = await media.makeThumbnail(finalPath, info?.duration);
+    const thumbBase = await media.makeThumbnail(finalPath, info?.duration);
     const spriteInfo = await media.makeSprite(finalPath, info?.duration);
+    const relFolder = path.relative(storage.LIBRARY_DIR, targetDir);
+    const thumbName = thumbBase ? path.join(relFolder, thumbBase) : null;
+    if (spriteInfo && spriteInfo.sprite) spriteInfo.sprite = path.join(relFolder, spriteInfo.sprite);
 
     const meta = {
       title: safeName(req.body.title) || path.basename(req.file.originalname, ext),
       description: req.body.description || '',
       channel: safeName(req.body.channel) || 'Meowlek',
-      category: safeName(req.body.category) || '',
+      category: category,
       tags: (req.body.tags || '')
         .split(',')
         .map((t) => safeName(t).toLowerCase())
@@ -378,6 +384,8 @@ app.post('/api/download/:id/finalize', async (req, res) => {
   const file = job.file;
   const base = path.parse(file).name;
   const info = await media.probe(file);
+  const fileDir = path.dirname(file);
+  const relDir = path.relative(storage.LIBRARY_DIR, fileDir);
 
   let thumbName = null;
   try {
@@ -388,14 +396,18 @@ app.post('/api/download/:id/finalize', async (req, res) => {
       clearTimeout(timer);
       if (r.ok) {
         const buf = Buffer.from(await r.arrayBuffer());
-        const p = path.join(storage.LIBRARY_DIR, base + '.thumb.jpg');
+        const p = path.join(fileDir, base + '.thumb.jpg');
         fs.writeFileSync(p, buf);
-        thumbName = path.basename(p);
+        thumbName = path.relative(storage.LIBRARY_DIR, p);
       }
     }
   } catch {}
-  if (!thumbName) thumbName = await media.makeThumbnail(file, info?.duration);
+  if (!thumbName) {
+    const t = await media.makeThumbnail(file, info?.duration);
+    if (t) thumbName = path.relative(storage.LIBRARY_DIR, path.join(fileDir, t));
+  }
   const spriteInfo = await media.makeSprite(file, info?.duration || job.info?.duration);
+  if (spriteInfo && spriteInfo.sprite) spriteInfo.sprite = path.relative(storage.LIBRARY_DIR, path.join(fileDir, spriteInfo.sprite));
 
   const meta = {
     title: job.info?.title || safeName(job.fileName),
@@ -405,7 +417,7 @@ app.post('/api/download/:id/finalize', async (req, res) => {
     tags: [],
     source: job.kind === 'spotify' ? 'spotify' : 'youtube',
     sourceUrl: job.url,
-    fileName: job.fileName,
+    fileName: path.relative(storage.LIBRARY_DIR, file),
     size: fs.statSync(file).size,
     duration: info?.duration || job.info?.duration || 0,
     width: info?.width || 0,
@@ -569,16 +581,19 @@ app.post('/api/videos/:id/thumbnail', upload.single('file'), (req, res) => {
       return res.status(400).json({ error: 'Only image files are allowed' });
     }
     const ext = path.extname(req.file.filename) || '.jpg';
-    const name = `${v.fileName}.custom${ext}`;
-    const finalPath = path.join(storage.LIBRARY_DIR, name);
+    const videoPath = path.join(storage.LIBRARY_DIR, v.fileName);
+    const dir = path.dirname(videoPath);
+    const baseName = path.basename(v.fileName);
+    const customBase = `${baseName}.custom${ext}`;
+    const finalPath = path.join(dir, customBase);
+    const name = path.relative(storage.LIBRARY_DIR, finalPath);
     fs.copyFileSync(req.file.path, finalPath);
     fs.unlinkSync(req.file.path);
     // remove previous custom thumbnail
     try {
-      const prefix = `${v.fileName}.custom`;
-      for (const f of fs.readdirSync(storage.LIBRARY_DIR)) {
-        if (f !== name && f.startsWith(prefix)) {
-          try { fs.unlinkSync(path.join(storage.LIBRARY_DIR, f)); } catch {}
+      for (const f of fs.readdirSync(dir)) {
+        if (f !== path.basename(finalPath) && f.startsWith(baseName + '.custom')) {
+          try { fs.unlinkSync(path.join(dir, f)); } catch {}
         }
       }
     } catch {}
