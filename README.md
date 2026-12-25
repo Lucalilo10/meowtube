@@ -1,5 +1,7 @@
 # Meowtube
 
+> **AI-made project:** Meowtube was made with vibe coding, not by a human writing the code by hand. It was built by prompting an AI coding assistant in natural language and iterating on the result.
+
 A self-hosted, offline-first video library that runs on your own PC. Browse, play, download and organise your videos from a local web UI or the bundled Electron desktop window — no accounts, no cloud, everything stays in local folders.
 
 ## Features
@@ -154,11 +156,6 @@ You can switch presence off completely in **Settings → Tools → Discord Rich 
 ```bash
 npm run build      # requires the @yao-pkg/pkg dev dependency
 ```
-
-## Related projects
-
-- [**MeowLify**](https://github.com/Lucalilo10/MeowLify) — a Spotify-inspired local music player for your PC, the music sibling of Meowtube.
-  **MeowLify was made with vibe coding, not by a human** writing the code by hand: it was built by prompting an AI coding assistant in natural language and iterating on the result.
 
 ## Notes
 
